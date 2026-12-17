@@ -1,0 +1,16 @@
+<article class="tarjeta">
+  <div class="cubierta {% if not hilo.foto %}escena {{ hilo.tematica_id }}{% endif %}">
+    {% if hilo.foto %}<img loading="lazy" src="{{ hilo.foto.url_publica }}" alt="">{% endif %}
+    {% include "partes/estado.html" %}
+    {% include "partes/guardar.html" %}
+  </div>
+  <div class="cuerpo">
+    <div class="categoria">{% include "partes/icono.html" with i=hilo.tematica_icono %}{{ hilo.tematica_nombre }}</div>
+    <h2><a href="{% url 'detalle' hilo.id %}">{{ hilo.titulo }}</a></h2>
+    <div class="zona">{% include "partes/icono.html" with i="mapa" %}{{ hilo.barrio }}<span>·</span>{{ hilo.tipo_texto }}</div>
+    <div class="meta"><span class="avatar">{{ hilo.autor|first|upper }}</span><span class="autor">{{ hilo.autor }}</span>
+      <time datetime="{{ hilo.creado_en|date:'c' }}" title="{{ hilo.creado_en|date:'d/m/Y H:i' }}">{{ hilo.antiguedad }}</time>
+      <span class="interacciones">{% if hilo.adjuntos %}{% include "partes/icono.html" with i="adjunto" %}{{ hilo.adjuntos|length }}{% endif %}{% include "partes/icono.html" with i="chat" %}{{ hilo.total_respuestas }}</span>
+    </div>
+  </div>
+</article>

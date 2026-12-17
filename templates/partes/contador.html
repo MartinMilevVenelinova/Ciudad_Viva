@@ -1,0 +1,5 @@
+{% load static %}
+<label class="contador {{ clave }}">
+  <input type="radio" name="estado" value="{{ valor }}" {% if f.estado == valor or not valor and not f.estado %}checked{% endif %}>
+  <span>{{ nombre }}</span><strong data-cifra="{{ clave }}">{{ numero }}</strong>
+</label>

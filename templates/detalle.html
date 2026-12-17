@@ -7,12 +7,52 @@
     <div class="cab-hilo">
       {% include "partes/estado.html" %}
       <span class="categoria">{% include "partes/icono.html" with i=hilo.tematica_icono %}{{ hilo.tematica_nombre }}</span>
+      {% include "partes/guardar.html" %}
     </div>
     <h1>{{ hilo.titulo }}</h1>
     <div class="zona">{% include "partes/icono.html" with i="mapa" %}{{ hilo.barrio }}<span>·</span>{{ hilo.tipo_texto }}</div>
     <div class="firma"><span class="avatar">{{ hilo.autor|first|upper }}</span><strong>{{ hilo.autor }}</strong><time>{{ hilo.creado_en|date:"j M Y · H:i" }}</time></div>
     <div class="texto">{{ hilo.descripcion|linebreaksbr }}</div>
     {% include "partes/adjuntos.html" with adjuntos=hilo.adjuntos %}
+    {% if hilo.resumen_solucion %}<div class="resumen"><strong>Resumen de la solución</strong><p>{{ hilo.resumen_solucion|linebreaksbr }}</p></div>{% endif %}
   </article>
+  <aside class="panel seguimiento" id="seguimiento">
+    <h2>Estado del hilo</h2>
+    <ol class="pasos {{ hilo.estado }}">
+      <li>Abierto</li><li>En progreso</li><li>Solucionado</li>
+    </ol>
+    <form method="post" action="{% url 'cambiar_estado' hilo.id %}#seguimiento" data-publicar>
+      {% csrf_token %}
+      {{ cambio.non_field_errors }}{{ cambio.estado }}{{ cambio.estado.errors }}
+      {% include "partes/campo.html" with campo=cambio.autor %}
+      {% if siguiente == 'solucionado' %}{% include "partes/campo.html" with campo=cambio.resumen %}{% endif %}
+      <button type="submit" class="boton secundaria">{{ accion }}</button>
+    </form>
+  </aside>
+  <section class="panel comentarios" id="conversacion">
+    <h2>Conversación <span>({{ hilo.total_respuestas }})</span></h2>
+    {% for r in respuestas %}
+      {% if r.es_cambio_estado %}
+        <div class="evento">{% include "partes/icono.html" with i="reloj" %}<div><strong>{{ r.autor }}</strong> · {{ r.mensaje|linebreaksbr }} <time>{{ r.creada_en|date:"j M · H:i" }}</time></div></div>
+      {% else %}
+        <article class="comentario">
+          <div class="firma"><span class="avatar">{{ r.autor|first|upper }}</span><strong>{{ r.autor }}</strong><time>{{ r.creada_en|date:"j M Y · H:i" }}</time></div>
+          <div class="texto">{{ r.mensaje|linebreaksbr }}</div>
+          {% include "partes/adjuntos.html" with adjuntos=r.adjuntos %}
+        </article>
+      {% endif %}
+    {% empty %}<p class="nota">Todavía no hay respuestas. ¿Tienes alguna novedad?</p>{% endfor %}
+  </section>
+  <section id="responder" class="panel respuesta">
+    <h2>Escribe una respuesta</h2>
+    <form action="{% url 'responder' hilo.id %}#responder" enctype="multipart/form-data" method="post" data-publicar>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% include "partes/campo.html" with campo=form.autor %}
+      {% include "partes/campo.html" with campo=form.mensaje %}
+      {% include "partes/subida.html" %}
+      <button class="boton" type="submit">{% include "partes/icono.html" with i="enviar" %}Enviar respuesta</button>
+    </form>
+  </section>
 </div>
 {% endblock %}

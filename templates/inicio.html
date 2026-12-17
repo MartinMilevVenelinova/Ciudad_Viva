@@ -1,10 +1,50 @@
 {% extends "base.html" %}
+{% block titulo %}{% if solo_guardados %}Guardados{% else %}Tablón ciudadano{% endif %}{% endblock %}
 {% block contenido %}
-<h1>Tablón ciudadano</h1>
-{% for hilo in hilos %}
-  <article>
-    <h2><a href="{% url 'detalle' hilo.id %}">{{ hilo.titulo }}</a></h2>
-    <p>{{ hilo.tematica_nombre }} · {{ hilo.tipo_texto }} · {{ hilo.barrio }}</p>
-  </article>
-{% empty %}<p>Aún no hay hilos.</p>{% endfor %}
+<section class="portada" aria-labelledby="bienvenida">
+  <div>
+    <h1 id="bienvenida">{% if solo_guardados %}Mis guardados{% else %}Tablón ciudadano{% endif %}<svg viewBox="0 0 42 45" aria-hidden="true"><path d="M8 16 11 4m7 18L31 9m-6 22 13-2" fill="none" stroke="#f28097" stroke-width="5.5" stroke-linecap="round"/></svg></h1>
+    <p>{% if solo_guardados %}Los hilos que has marcado en este navegador.{% else %}Comparte avisos, noticias e incidencias <br>con tus vecinos.{% endif %}</p>
+  </div>
+</section>
+<form class="filtros" id="filtros" action="{{ request.path }}" method="get" role="search" data-version="{{ cifras.version }}" data-url="{% url 'contadores' %}" data-guardados="{{ solo_guardados|yesno:'1,0' }}">
+  <fieldset class="cifras">
+    <legend class="oculto">Filtrar por estado</legend>
+    {% include "partes/contador.html" with valor="" clave="total" numero=cifras.total nombre="Total" %}
+    {% include "partes/contador.html" with valor="abierto" clave="abierto" numero=cifras.abierto nombre="Abiertos" %}
+    {% include "partes/contador.html" with valor="progreso" clave="progreso" numero=cifras.progreso nombre="En progreso" %}
+    {% include "partes/contador.html" with valor="solucionado" clave="solucionado" numero=cifras.solucionado nombre="Solucionados" %}
+  </fieldset>
+  <div class="buscador">
+    <label class="control buscar">{% include "partes/icono.html" with i="buscar" %}<input type="search" name="q" value="{{ f.q }}" placeholder="Buscar por título, barrio, autor…" maxlength="150" aria-label="Buscar hilos"></label>
+    <label class="control">{% include "partes/icono.html" with i="temas" %}<select name="tematica" aria-label="Temática">
+      <option value="">Todas las temáticas</option>
+      {% for tema in temas %}<option value="{{ tema.id }}" {% if f.tematica == tema.id %}selected{% endif %}>{{ tema.nombre }}</option>{% endfor %}
+    </select>{% include "partes/icono.html" with i="abajo" %}</label>
+    <label class="control">{% include "partes/icono.html" with i="tipos" %}<select name="tipo" aria-label="Tipo">
+      <option value="">Todos los tipos</option>
+      {% for k, texto in tipos %}<option value="{{ k }}" {% if f.tipo == k %}selected{% endif %}>{{ texto }}</option>{% endfor %}
+    </select>{% include "partes/icono.html" with i="abajo" %}</label>
+    <label class="control orden">{% include "partes/icono.html" with i="orden" %}<select name="orden" aria-label="Ordenar por">
+      <option value="">Más recientes</option>
+      <option value="antiguos" {% if f.orden == 'antiguos' %}selected{% endif %}>Más antiguos</option>
+      <option value="respuestas" {% if f.orden == 'respuestas' %}selected{% endif %}>Más respuestas</option>
+    </select>{% include "partes/icono.html" with i="abajo" %}</label>
+    <noscript><button class="boton">Buscar</button></noscript>
+  </div>
+</form>
+<p id="conexion" class="nota" role="status" hidden></p>
+<section id="resultados" aria-label="Hilos del tablón">
+  <div class="oculto" aria-live="polite">{{ hilos|length }} hilo{{ hilos|length|pluralize }}.</div>
+  {% if filtrando %}<div class="aplicados"><strong>{{ hilos|length }} resultado{{ hilos|length|pluralize }}</strong><a href="{{ request.path }}">{% include "partes/icono.html" with i="cerrar" %}Quitar filtros</a></div>{% endif %}
+  <div class="rejilla">
+    {% for hilo in hilos %}{% include "partes/tarjeta.html" %}{% empty %}
+      <div class="vacio panel">
+        {% if filtrando %}<h2>No hay hilos con esos filtros</h2><a href="{{ request.path }}">Ver todos los hilos</a>
+        {% elif solo_guardados %}<h2>Aún no has guardado ningún hilo</h2><p>Usa el marcador de una tarjeta para encontrarla aquí.</p><a href="{% url 'inicio' %}">Explorar el tablón</a>
+        {% else %}<h2>Estrena el tablón de tu barrio</h2><p>¿Hay algún aviso que quieras compartir?</p><a class="boton" href="{% url 'publicar' %}">{% include "partes/icono.html" with i="mas" %}Publicar hilo</a>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
 {% endblock %}

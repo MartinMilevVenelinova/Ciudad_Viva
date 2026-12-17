@@ -7,7 +7,7 @@ from django import forms
 from django.core.exceptions import ValidationError
 
 from .archivos import FORMATOS
-from .dominio import TEMATICAS, TIPOS
+from .dominio import ESTADOS, TEMATICAS, TIPOS
 
 MAX_BYTES = 15 * 1024 * 1024
 
@@ -92,3 +92,27 @@ class HiloForm(forms.Form):
         label="Descripción", max_length=4000, widget=forms.Textarea(attrs={"rows": 5})
     )
     adjuntos = AdjuntosField()
+
+
+class RespuestaForm(forms.Form):
+    autor = forms.CharField(label="Tu nombre", max_length=80)
+    mensaje = forms.CharField(
+        label="Mensaje", max_length=3000, widget=forms.Textarea(attrs={"rows": 4})
+    )
+    adjuntos = AdjuntosField()
+
+
+class EstadoForm(forms.Form):
+    autor = forms.CharField(label="Tu nombre", max_length=80)
+    estado = forms.ChoiceField(choices=ESTADOS, widget=forms.HiddenInput)
+    resumen = forms.CharField(
+        label="Resumen de la solución", required=False, max_length=1000,
+        widget=forms.Textarea(attrs={"rows": 3}),
+    )
+
+    def clean_resumen(self):
+        if self.cleaned_data.get("estado") != "solucionado":
+            return ""
+        if not self.cleaned_data["resumen"]:
+            raise ValidationError("Explica cómo se ha solucionado antes de cerrar el hilo.")
+        return self.cleaned_data["resumen"]

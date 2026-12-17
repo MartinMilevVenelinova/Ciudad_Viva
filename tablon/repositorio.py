@@ -150,3 +150,77 @@ def crear(id, datos, adjuntos):
     else:
         _db().collection("hilos").document(clave).create(hilo)
     return clave
+
+
+def _guardar(id, respuesta, resumen=""):
+    """Guarda el comentario o evento y actualiza su hilo en una sola operación."""
+    clave, rid = str(id), uuid4().hex
+
+    def cambios(hilo):
+        ahora = timezone.now()
+        respuesta["creada_en"] = ahora
+        campos = {"actualizado_en": ahora}
+        if respuesta["es_cambio_estado"]:
+            estado = respuesta["estado_resultante"]
+            if SIGUIENTE[hilo["estado"]] != estado:
+                raise ValueError("El hilo ya no admite ese cambio de estado.")
+            campos.update(estado=estado, resumen_solucion=resumen)
+        else:
+            # Los eventos automáticos aparecen en el historial sin contar como comentarios.
+            campos["total_respuestas"] = hilo["total_respuestas"] + 1
+        return campos
+
+    if settings.MODO_DEMO:
+        with _demo(escribir=True) as db:
+            hilo = db["hilos"][clave]
+            hilo.update(cambios(hilo))
+            db["respuestas"].setdefault(clave, {})[rid] = respuesta
+        return rid
+
+    from google.cloud.firestore import transactional
+
+    db = _db()
+    ref = db.collection("hilos").document(clave)
+    destino = ref.collection("respuestas").document(rid)
+
+    @transactional
+    def registrar(transaccion):
+        # Si alguien responde a la vez, Firestore reintenta leyendo el contador
+        # actualizado. También se comprueba la transición dentro de la transacción.
+        original = ref.get(transaction=transaccion)
+        if not original.exists:
+            raise KeyError(clave)
+        transaccion.update(ref, cambios(original.to_dict()))
+        transaccion.create(destino, respuesta)
+
+    registrar(db.transaction())
+    return rid
+
+
+def responder(id, autor, mensaje, adjuntos):
+    return _guardar(id, {
+        "autor": _texto(autor),
+        "mensaje": _texto(mensaje),
+        "es_cambio_estado": False,
+        "estado_resultante": "",
+        "adjuntos": adjuntos,
+    })
+
+
+def cambiar_estado(id, autor, estado, resumen=""):
+    if estado not in dict(ESTADOS):
+        raise ValueError("Estado desconocido.")
+    resumen = _texto(resumen) if estado == "solucionado" else ""
+    mensaje = {
+        "progreso": "El hilo está en progreso.",
+        "solucionado": f"Hilo solucionado. {resumen}",
+        "abierto": "Se ha reabierto el hilo.",
+    }[estado]
+    # Al reabrir, el resumen anterior se conserva en el evento de solución.
+    return _guardar(id, {
+        "autor": _texto(autor),
+        "mensaje": mensaje,
+        "es_cambio_estado": True,
+        "estado_resultante": estado,
+        "adjuntos": [],
+    }, resumen)

@@ -16,6 +16,8 @@
       <a href="{% url 'inicio' %}">Ciudad Viva</a>
       <nav aria-label="Navegación principal">
         <a href="{% url 'inicio' %}" {% if request.resolver_match.url_name == 'inicio' %}aria-current="page"{% endif %}>{% include "partes/icono.html" with i="tablero" %}Tablón</a>
+        <a href="{% url 'guardados' %}" {% if solo_guardados %}aria-current="page"{% endif %}>{% include "partes/icono.html" with i="guardar" %}Guardados</a>
+        <button type="button" data-abrir="ayuda">{% include "partes/icono.html" with i="ayuda" %}Cómo funciona</button>
       </nav>
       <a class="boton publicar" href="{% url 'publicar' %}">{% include "partes/icono.html" with i="mas" %}Publicar hilo</a>
     </div>
@@ -25,6 +27,15 @@
     {% block contenido %}{% endblock %}
   </main>
   <footer class="ancho pie">{% include "partes/icono.html" with i="flor" %}Ciudad Viva {% if demo %}<span>Demo local · Datos de ejemplo y publicaciones de este equipo</span>{% endif %}</footer>
+  <dialog id="ayuda" aria-labelledby="titulo-ayuda">
+    <button class="cerrar" type="button" aria-label="Cerrar" data-cerrar>{% include "partes/icono.html" with i="cerrar" %}</button>
+    <h2 id="titulo-ayuda">Cómo funciona</h2>
+    <p><strong>Explora tu barrio.</strong> Pulsa un contador para elegir el estado. Puedes combinarlo con la temática, el tipo y una búsqueda por palabras.</p>
+    <p><strong>Publica un hilo.</strong> Ponle título, elige dónde ha ocurrido y cuenta los detalles. Puedes adjuntar varios archivos de hasta 15 MB cada uno.</p>
+    <p><strong>Participa.</strong> Abre un hilo para responder o actualizar su estado. Cuando se solucione, deja un resumen. Si el problema vuelve, puedes reabrirlo.</p>
+    <p><strong>Guarda lo que te interese.</strong> El marcador conserva tus hilos favoritos en este navegador.</p>
+    <p class="nota">El tablón es público. Evita compartir teléfonos, direcciones privadas y documentos personales.</p>
+  </dialog>
   <dialog id="ampliacion" aria-label="Imagen ampliada">
     <button class="cerrar" type="button" data-cerrar aria-label="Cerrar imagen">{% include "partes/icono.html" with i="cerrar" %}</button>
     <img alt="">
