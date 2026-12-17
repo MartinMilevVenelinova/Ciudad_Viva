@@ -1,9 +1,7 @@
-from django.http import HttpResponse
 from django.urls import path
 
+from tablon import views
 
-def inicio(request):
-    return HttpResponse("Ciudad Viva · Tablón ciudadano", content_type="text/plain; charset=utf-8")
-
-
-urlpatterns = [path("", inicio, name="inicio")]
+urlpatterns = [
+    path("", views.inicio, name="inicio"),
+]

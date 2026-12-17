@@ -10,6 +10,10 @@ load_dotenv(BASE_DIR / ".env")
 DEBUG = os.getenv("DEBUG", "1") == "1"
 MODO_DEMO = os.getenv("MODO_DEMO", "1") == "1"
 DEMO_DIR = BASE_DIR / ".demo"
+FIREBASE_CREDENTIALS = os.getenv("FIREBASE_CREDENTIALS", "")
+if FIREBASE_CREDENTIALS:
+    FIREBASE_CREDENTIALS = str(BASE_DIR / FIREBASE_CREDENTIALS)
+FIREBASE_STORAGE_BUCKET = os.getenv("FIREBASE_STORAGE_BUCKET", "")
 SECRET_KEY = os.getenv("SECRET_KEY") or get_random_secret_key()
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 

@@ -1,0 +1,2 @@
+-r requirements-demo.txt
+firebase-admin>=7,<8
