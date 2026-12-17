@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Los visitantes acceden mediante Django. El SDK de administración
+    // se autoriza con IAM en el servidor, no mediante estas reglas de cliente.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

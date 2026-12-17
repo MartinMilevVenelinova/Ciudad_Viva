@@ -1,0 +1,39 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Tanto la extensión como el tipo MIME deben corresponder al mismo formato.
+    function formatoValido(nombre, mime) {
+      return (nombre.matches('.*[.](jpg|jpeg)') && mime == 'image/jpeg')
+          || (nombre.matches('.*[.]png') && mime == 'image/png')
+          || (nombre.matches('.*[.]webp') && mime == 'image/webp')
+          || (nombre.matches('.*[.]gif') && mime == 'image/gif')
+          || (nombre.matches('.*[.]mp4') && mime == 'video/mp4')
+          || (nombre.matches('.*[.]webm') && mime == 'video/webm')
+          || (nombre.matches('.*[.]mov') && mime == 'video/quicktime')
+          || (nombre.matches('.*[.]mp3') && mime == 'audio/mpeg')
+          || (nombre.matches('.*[.]wav') && mime == 'audio/wav')
+          || (nombre.matches('.*[.]ogg') && mime == 'audio/ogg')
+          || (nombre.matches('.*[.]m4a') && mime == 'audio/mp4')
+          || (nombre.matches('.*[.]pdf') && mime == 'application/pdf')
+          || (nombre.matches('.*[.]txt') && mime == 'text/plain')
+          || (nombre.matches('.*[.]doc') && mime == 'application/msword')
+          || (nombre.matches('.*[.]docx')
+              && mime == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    }
+
+    match /hilos/{hiloId}/{nombre} {
+      // Solo un cliente con el rol asignado por un administrador podría subir
+      // directamente. Django usa IAM y repite las comprobaciones en forms.py.
+      allow create: if request.auth != null
+          && request.auth.token.ciudad_viva == 'moderador'
+          && resource == null
+          && hiloId.matches('[a-zA-Z0-9_-]+')
+          && nombre.matches('[0-9a-f]{32}_[a-z0-9_-]+[.][a-z0-9]+')
+          && request.resource.size > 0
+          && request.resource.size <= 15 * 1024 * 1024
+          && formatoValido(nombre, request.resource.contentType);
+      // Cada descarga usa el token individual de su URL.
+      allow read, update, delete: if false;
+    }
+  }
+}
