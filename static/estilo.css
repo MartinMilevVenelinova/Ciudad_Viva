@@ -1,0 +1,10 @@
+body { font: 1rem/1.5 system-ui; margin: 2rem auto; max-width: 54rem; padding: 1rem }
+svg, .icono { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor }
+img, video { max-width: 100%; max-height: 60vh }
+.campo, input, textarea, select, button { margin: .5rem 0 }
+.campo label { display: block }
+textarea { width: 100% }
+.errorlist, .error-js { color: #96263b }
+.subida { border: 2px dashed #76629f; padding: 1rem }
+.arrastrando { background: #e8ddff }
+.previa img, .previa video, .foto img { max-height: 12rem }

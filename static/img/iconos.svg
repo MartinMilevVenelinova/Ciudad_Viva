@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="tablero" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 3h.01"/></symbol>
+  <symbol id="guardar" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5z"/></symbol>
+  <symbol id="buscar" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="temas" viewBox="0 0 24 24"><path d="M3 5.5V12l9.1 9.1q1.2 1.2 2.5 0l6.5-6.5q1.2-1.3 0-2.5L12 3H5.5Q3 3 3 5.5Z"/><circle cx="8" cy="8" r="1"/></symbol>
+  <symbol id="tipos" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="orden" viewBox="0 0 24 24"><path d="M7 4v16l-4-4M7 20l4-4m6 4V4l-4 4m4-4 4 4"/></symbol>
+  <symbol id="abajo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="volver" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="mapa" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5c0 5-4 8.5-9 8.5a11 11 0 0 1-4.1-.8L3 21l1.5-5A8 8 0 0 1 3 11.5a9 8.5 0 1 1 18 0Z"/></symbol>
+  <symbol id="adjunto" viewBox="0 0 24 24"><path d="m20 11-9 9a5.6 5.6 0 1 1-8-8l9-9a4 4 0 0 1 5.5 5.7l-8.6 8.5a2.1 2.1 0 0 1-3-3L14 6"/></symbol>
+  <symbol id="cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="enviar" viewBox="0 0 24 24"><path d="m3 9 18-6-6 18-3-9Zm9 3 9-9"/></symbol>
+  <symbol id="subir" viewBox="0 0 24 24"><path d="M4 16v3q0 2 2 2h12q2 0 2-2v-3M12 15V3m-6 6 6-6 6 6"/></symbol>
+  <symbol id="bajar" viewBox="0 0 24 24"><path d="M4 16v3q0 2 2 2h12q2 0 2-2v-3M12 3v12m-6-6 6 6 6-6"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2Zm8 0v6h5M8 12h7m-7 4h5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+  <symbol id="reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="flor" viewBox="0 0 24 24"><path d="M12 6C8-1 0 6 6 10c-8 1-5 11 2 7-1 8 10 8 8 0 8 4 10-6 2-7 6-5-3-11-6-4Z"/><circle cx="12" cy="12" r="2.2"/></symbol>
+  <symbol id="obras" viewBox="0 0 24 24"><path d="M2 17v3h20v-3H2Zm2-1V13a8 8 0 0 1 5-8m6 0a8 8 0 0 1 5 8v3M9 12V4q3-2 6 0v8"/></symbol>
+  <symbol id="cultura" viewBox="0 0 24 24"><path d="M10 17V5l10-2v12M10 9l10-2"/><ellipse cx="7" cy="17" rx="3" ry="3"/><ellipse cx="17" cy="15" rx="3" ry="3"/></symbol>
+  <symbol id="trafico" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 5-8 9 8-4-12h-2m-5 2h4"/></symbol>
+  <symbol id="limpieza" viewBox="0 0 24 24"><path d="M4 19C0 4 12 6 21 3c0 10-3 20-17 16Zm-2 3 12-12"/></symbol>
+  <symbol id="seguridad" viewBox="0 0 24 24"><path d="M12 2q6 4 8 4 1 11-8 16Q3 17 4 6q3 0 8-4ZM8 12l3 3 5-6"/></symbol>
+  <symbol id="avisos" viewBox="0 0 24 24"><path d="M3 9h6l11-5v16L9 15H3ZM7 15l2 6h4l-2-5"/></symbol>
+</svg>

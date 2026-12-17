@@ -1,0 +1,17 @@
+{% if adjuntos %}
+  <div class="archivos">
+    {% for a in adjuntos %}
+      {% if a.tipo_media == 'imagen' %}
+        <button type="button" class="foto" data-ampliar aria-label="Ampliar {{ a.nombre_original }}"><img src="{{ a.url_publica }}" alt="{{ a.nombre_original }}" loading="lazy"></button>
+      {% elif a.tipo_media == 'video' or a.tipo_media == 'audio' %}
+        <div class="reproductor">
+          {% if a.tipo_media == 'video' %}<video controls preload="metadata" playsinline src="{{ a.url_publica }}" aria-label="{{ a.nombre_original }}"></video>
+          {% else %}<audio controls preload="metadata" src="{{ a.url_publica }}" aria-label="{{ a.nombre_original }}"></audio>{% endif %}
+          <a href="{{ a.url_publica }}" download="{{ a.nombre_original }}" rel="noopener">{% include "partes/icono.html" with i="bajar" %}{{ a.nombre_original }}</a>
+        </div>
+      {% else %}
+        <a class="documento" href="{{ a.url_publica }}" download="{{ a.nombre_original }}">{% include "partes/icono.html" with i="doc" %}<span>{{ a.nombre_original }}<small>{{ a.tamano_bytes|filesizeformat }} · Descargar</small></span>{% include "partes/icono.html" with i="bajar" %}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}

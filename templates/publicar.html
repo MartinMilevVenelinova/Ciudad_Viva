@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Publicar hilo{% endblock %}
+{% block contenido %}
+<div class="columna">
+  <a class="volver" href="{% url 'inicio' %}">{% include "partes/icono.html" with i="volver" %}Volver al tablón</a>
+  <section class="panel">
+    <h1>Publicar un hilo</h1>
+    <p class="nota">Cuenta qué ocurre y en qué zona. Evita incluir datos privados.</p>
+    <form method="post" class="formulario" enctype="multipart/form-data" data-publicar>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% include "partes/campo.html" with campo=form.titulo clase="ancho-total" %}
+      {% include "partes/campo.html" with campo=form.tipo %}
+      {% include "partes/campo.html" with campo=form.tematica_id %}
+      {% include "partes/campo.html" with campo=form.barrio %}
+      {% include "partes/campo.html" with campo=form.autor %}
+      {% include "partes/campo.html" with campo=form.descripcion clase="ancho-total" %}
+      {% include "partes/subida.html" %}
+      <div class="acciones ancho-total">
+        <a href="{% url 'inicio' %}">Cancelar</a>
+        <button class="boton" type="submit">{% include "partes/icono.html" with i="enviar" %}Publicar hilo</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf7">
+  <title>{% block titulo %}Tablón ciudadano{% endblock %} · Ciudad Viva</title>
+  <link rel="stylesheet" href="{% static 'estilo.css' %}">
+  <script defer src="{% static 'tablon.js' %}"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="ancho barra">
+      <a href="{% url 'inicio' %}">Ciudad Viva</a>
+      <nav aria-label="Navegación principal">
+        <a href="{% url 'inicio' %}" {% if request.resolver_match.url_name == 'inicio' %}aria-current="page"{% endif %}>{% include "partes/icono.html" with i="tablero" %}Tablón</a>
+      </nav>
+      <a class="boton publicar" href="{% url 'publicar' %}">{% include "partes/icono.html" with i="mas" %}Publicar hilo</a>
+    </div>
+  </header>
+  <main class="ancho" id="contenido">
+    {% if messages %}<div class="avisos" role="status">{% for aviso in messages %}<div class="aviso">{% include "partes/icono.html" with i="check" %}{{ aviso }}<button aria-label="Cerrar aviso" type="button" data-quitar>{% include "partes/icono.html" with i="cerrar" %}</button></div>{% endfor %}</div>{% endif %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="ancho pie">{% include "partes/icono.html" with i="flor" %}Ciudad Viva {% if demo %}<span>Demo local · Datos de ejemplo y publicaciones de este equipo</span>{% endif %}</footer>
+  <dialog id="ampliacion" aria-label="Imagen ampliada">
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar imagen">{% include "partes/icono.html" with i="cerrar" %}</button>
+    <img alt="">
+  </dialog>
+</body>
+</html>

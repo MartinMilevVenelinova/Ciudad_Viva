@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}{{ hilo.titulo }}{% endblock %}
+{% block contenido %}
+<a class="volver" href="{% url 'inicio' %}">{% include "partes/icono.html" with i="volver" %}Volver al tablón</a>
+<div class="detalle">
+  <article class="panel principal">
+    <div class="cab-hilo">
+      {% include "partes/estado.html" %}
+      <span class="categoria">{% include "partes/icono.html" with i=hilo.tematica_icono %}{{ hilo.tematica_nombre }}</span>
+    </div>
+    <h1>{{ hilo.titulo }}</h1>
+    <div class="zona">{% include "partes/icono.html" with i="mapa" %}{{ hilo.barrio }}<span>·</span>{{ hilo.tipo_texto }}</div>
+    <div class="firma"><span class="avatar">{{ hilo.autor|first|upper }}</span><strong>{{ hilo.autor }}</strong><time>{{ hilo.creado_en|date:"j M Y · H:i" }}</time></div>
+    <div class="texto">{{ hilo.descripcion|linebreaksbr }}</div>
+    {% include "partes/adjuntos.html" with adjuntos=hilo.adjuntos %}
+  </article>
+</div>
+{% endblock %}

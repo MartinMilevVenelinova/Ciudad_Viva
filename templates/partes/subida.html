@@ -1,0 +1,14 @@
+<div class="campo ancho-total">
+  <label for="{{ form.adjuntos.id_for_label }}">Adjuntos <span class="opcional">· Opcional</span></label>
+  <div class="subida">
+    {% include "partes/icono.html" with i="subir" %}<span><strong>Elige archivos</strong> o arrástralos aquí</span>
+    <small>Fotos, vídeos, audios y documentos. Hasta 15 MB por archivo.</small>
+    {{ form.adjuntos }}
+  </div>
+  {{ form.adjuntos.errors }}
+  <p class="error-js" role="alert"></p>
+  <div class="previas" aria-live="polite"></div>
+  <details class="formatos"><summary>Formatos admitidos</summary>
+    <p>JPG, JPEG, PNG, WEBP, GIF · MP4, WEBM, MOV · MP3, WAV, OGG, M4A · PDF, TXT, DOC, DOCX</p>
+  </details>
+</div>

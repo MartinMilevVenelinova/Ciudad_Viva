@@ -1,12 +1,10 @@
-<!doctype html>
-<html lang="es">
-<head><meta charset="utf-8"><title>Ciudad Viva</title></head>
-<body>
-  <h1>Tablón ciudadano</h1>
-  <h2>Temáticas</h2>
-  <ul>{% for tema in temas %}<li>{{ tema.nombre }}</li>{% endfor %}</ul>
-  <h2>Hilos</h2>
-  {% for hilo in hilos %}<p>{{ hilo.titulo }} · {{ hilo.barrio }}</p>
-  {% empty %}<p>Aún no hay hilos.</p>{% endfor %}
-</body>
-</html>
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Tablón ciudadano</h1>
+{% for hilo in hilos %}
+  <article>
+    <h2><a href="{% url 'detalle' hilo.id %}">{{ hilo.titulo }}</a></h2>
+    <p>{{ hilo.tematica_nombre }} · {{ hilo.tipo_texto }} · {{ hilo.barrio }}</p>
+  </article>
+{% empty %}<p>Aún no hay hilos.</p>{% endfor %}
+{% endblock %}
