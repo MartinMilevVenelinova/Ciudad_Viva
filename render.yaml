@@ -3,6 +3,7 @@ services:
     name: ciudad-viva-uf2406
     runtime: python
     plan: free
+    region: frankfurt
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
     envVars:
@@ -14,5 +15,5 @@ services:
         value: "0"
       - key: FIREBASE_CREDENTIALS
         value: /etc/secrets/servicio.json
-      - key: FIREBASE_STORAGE_BUCKET
-        sync: false
+      - key: ADJUNTOS_FIRESTORE
+        value: "1"

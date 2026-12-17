@@ -1,6 +1,8 @@
 # Ciudad Viva
 
-Tablón ciudadano multimedia para el caso práctico 2 de la UF2406. Django 5.2 sirve las páginas HTML y valida las peticiones. El servidor usa Firebase Admin para guardar documentos en Cloud Firestore y adjuntos en Firebase Storage.
+Tablón ciudadano multimedia para el caso práctico 2 de la UF2406. Django 5.2 sirve las páginas HTML y valida las peticiones. El servidor usa Firebase Admin para guardar hilos y respuestas en Cloud Firestore.
+
+**Adjuntos en el despliegue gratuito.** La configuración de Render usa Firestore también para los archivos mientras el proyecto permanezca en Spark. Se pueden publicar y reproducir adjuntos de hasta 15 MB por archivo. Para evaluar el requisito específico de Firebase Storage hay que activar el servicio, publicar sus reglas y definir `FIREBASE_STORAGE_BUCKET`. El código de subida a Storage tiene prioridad cuando se configura el bucket.
 
 ![Ilustración del barrio](static/img/barrio.png)
 
@@ -44,6 +46,7 @@ Las portadas sin foto usan una ilustración de la temática. Las fotos reales se
 - `tematicas/{tematicaId}` contiene nombre, icono y color. Cada documento de `hilos/{hiloId}` copia estos datos y conserva el identificador de la temática.
 - `hilos/{hiloId}/respuestas/{respuestaId}` contiene las respuestas y los eventos de estado. Una transacción comprueba la transición y escribe el evento junto al cambio del hilo. Solo los mensajes de personas incrementan `total_respuestas`.
 - `hilos/{hiloId}/{uuid}_{nombreArchivo}` identifica cada objeto en Storage. Se conservan el nombre original, el tamaño, el tipo, la URL de descarga y la ruta. Si falla el guardado, se intenta retirar los objetos recién subidos.
+- En Spark, `tablon/spark.py` guarda cada archivo en `hilos/{hiloId}/adjuntos/{nombreSeguro}` y sus bytes en la subcolección `bloques`. Cada bloque ocupa como máximo 768 KiB. Las descargas de vídeo y audio admiten peticiones parciales HTTP. Los archivos consumen espacio y operaciones de Firestore. Esta opción se ha previsto para una práctica con pocos usuarios.
 - Los permisos de cliente se definen en `firebase/firestore.rules` y `firebase/storage.rules`. Firestore rechaza el acceso directo. Storage restringe las altas directas al rol de moderador y comprueba ruta, tamaño, extensión y tipo MIME. El SDK de administración usa IAM y omite las reglas de cliente. Por eso Django valida cada fichero y comprueba una firma básica del formato.
 - La aplicación es un tablón público sin cuentas. El nombre del autor lo escribe cada participante. Quien tenga el enlace con token puede descargar el adjunto. Usa únicamente información apta para publicar. Para abrirlo a una comunidad real convendría añadir moderación y controles contra abusos.
 - `.env`, `claves/`, credenciales JSON, medios, pruebas locales y entornos virtuales quedan fuera de Git. `firebase.json` solo apunta a los dos ficheros de reglas.

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from tablon import views
+from tablon import spark, views
 
 urlpatterns = [
     path("", views.inicio, name="inicio"),
@@ -13,4 +13,5 @@ urlpatterns = [
     path("hilo/<slug:id>/guardar/", views.guardar, name="guardar"),
     # La vista comprueba MODO_DEMO en cada petición y devuelve 404 en la nube.
     path("media/hilos/<slug:id>/<str:nombre>", views.media_demo),
+    path("adjuntos/<slug:id>/<str:nombre>", spark.descargar, name="adjunto_spark"),
 ]

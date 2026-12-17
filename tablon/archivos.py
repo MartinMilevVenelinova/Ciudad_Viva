@@ -8,9 +8,11 @@ from uuid import uuid4
 
 from django.conf import settings
 from django.core.files.storage import FileSystemStorage
+from django.urls import reverse
 from django.utils.http import content_disposition_header
 from django.utils.text import slugify
 
+from . import spark
 from .nube import bucket
 
 logger = logging.getLogger(__name__)
@@ -74,6 +76,10 @@ def subir(hilo_id, archivos):
                 disco = _disco()
                 ruta = disco.save(ruta, archivo)
                 url = disco.url(ruta)
+            elif settings.ADJUNTOS_FIRESTORE and not settings.FIREBASE_STORAGE_BUCKET:
+                nombre_seguro = ruta.rsplit("/", 1)[1]
+                url = reverse("adjunto_spark", args=[hilo_id, nombre_seguro])
+                spark.guardar(hilo_id, nombre_seguro, archivo)
             else:
                 url = _subir_firebase(ruta, archivo, tipo, mime)
             adjuntos.append({
@@ -97,6 +103,9 @@ def eliminar(adjuntos):
         try:
             if settings.MODO_DEMO:
                 _disco().delete(ruta)
+            elif adjunto["url_publica"].startswith("/adjuntos/"):
+                _, hilo_id, nombre = ruta.split("/")
+                spark.eliminar(hilo_id, nombre, adjunto["tamano_bytes"])
             else:
                 bucket().blob(ruta).delete()
         except Exception:

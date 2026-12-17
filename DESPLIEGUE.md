@@ -1,6 +1,14 @@
 # Firebase y Render
 
-Este proyecto se puede probar en el equipo antes de abrir cuentas. Para la entrega se necesitan un repositorio remoto y una web con Firebase operativo. El modo demo sirve para trabajar en local.
+El despliegue gratuito de Ciudad Viva usa Django y Firestore con el plan Spark. Para cumplir el apartado específico de Firebase Storage también es necesario configurar un bucket real. La demo de Windows funciona por separado.
+
+## Publicar desde este repositorio
+
+1. Conecta [Ciudad Viva](https://github.com/MartinMilevVenelinova/Ciudad_Viva) a Render como Blueprint de la rama `main`. El fichero `render.yaml` configura una instancia Free en Frankfurt, Gunicorn, WhiteNoise y una clave aleatoria de Django.
+2. En el servicio, abre **Environment → Secret Files → Add file** y añade la credencial privada como `servicio.json`. Render la monta en `/etc/secrets/servicio.json`. El servicio necesita esa credencial para acceder al tablón. Nunca la guardes en el repositorio.
+3. Guarda los cambios, espera al despliegue y abre el enlace HTTPS de Render. Comprueba los contadores y la publicación de un hilo con adjuntos.
+
+Con `ADJUNTOS_FIRESTORE=1` y sin bucket se guardan los archivos en Firestore. La [cuota gratuita de Firestore](https://firebase.google.com/docs/firestore/quotas) incluye 1 GiB de almacenamiento. Para esta práctica conviene usar archivos pequeños. Un adjunto de 15 MiB utiliza 20 bloques y un documento de metadatos. Si se configura Storage más adelante, conserva la variable para que los archivos anteriores sigan disponibles.
 
 ## Costes que conviene conocer
 
@@ -61,13 +69,14 @@ Instala las dependencias completas dentro del entorno virtual.
 python -m pip install -r requirements.txt
 ```
 
-Mantén el valor aleatorio de `SECRET_KEY` si la demo ya creó el fichero `.env`. Incorpora estos valores con el nombre real de tu contenedor.
+Mantén el valor aleatorio de `SECRET_KEY` si la demo ya creó el fichero `.env`. Para probar el mismo modo que en Render configura estos valores. Si ya tienes un bucket, escribe su nombre real en la última línea.
 
 ```dotenv
 DEBUG=1
 MODO_DEMO=0
 FIREBASE_CREDENTIALS=claves/servicio.json
-FIREBASE_STORAGE_BUCKET=ID_DE_CIUDAD_VIVA.firebasestorage.app
+ADJUNTOS_FIRESTORE=1
+FIREBASE_STORAGE_BUCKET=
 ```
 
 Usa `python manage.py runserver` con el entorno activo. El acceso de Windows fuerza la demo de forma intencionada y no sirve para probar la conexión real. Al abrir el tablón remoto por primera vez debe aparecer vacío y la colección `tematicas` debe contener seis documentos.
@@ -79,11 +88,9 @@ Usa `python manage.py runserver` con el entorno activo. El acceso de Windows fue
 ## Publicación
 
 <details>
-<summary>Repositorio y servicio web</summary>
+<summary>Activar Firebase Storage en la web publicada</summary>
 
-Publica este directorio como un repositorio propio en GitHub. Comprueba con `git ls-files` que no aparecen `.env` ni credenciales. En Render, conecta ese repositorio como Blueprint. El fichero `render.yaml` configura un servicio web Free, define el arranque con Gunicorn y recoge los recursos estáticos con WhiteNoise. Introduce el valor real de `FIREBASE_STORAGE_BUCKET` cuando se solicite.
-
-En la configuración del servicio, abre Environment y añade un **Secret File** llamado `servicio.json` con la credencial privada de Firebase Admin. La ruta configurada es `/etc/secrets/servicio.json`. Guarda los cambios y vuelve a desplegar. Hasta que esté configurado el secreto no se podrán consultar los datos remotos. El nombre del dominio se incorpora desde la variable de Render. Mantén `DEBUG=0` y `MODO_DEMO=0`.
+Tras preparar el contenedor y publicar sus reglas, concede a la cuenta de Django permisos para crear y eliminar objetos exclusivamente en ese bucket. En Render añade la variable `FIREBASE_STORAGE_BUCKET` con el nombre del contenedor sin `gs://`. Guarda los cambios y vuelve a desplegar. Mantén `DEBUG=0` y `MODO_DEMO=0`.
 
 [Despliegue de Django](https://render.com/docs/deploy-django) · [Archivos secretos](https://render.com/docs/configure-environment-variables)
 
@@ -93,7 +100,7 @@ En la configuración del servicio, abre Environment y añade un **Secret File** 
 <summary>Verificación previa a entregar los enlaces</summary>
 
 - Publica desde la URL de Render un hilo de prueba con dos archivos pequeños.
-- Confirma en la consola de Firebase que existen el documento del hilo y los dos objetos en Storage.
+- Confirma en la consola de Firebase que existen el documento del hilo y los dos objetos en Storage. Si estás usando Spark, verás en su lugar la subcolección `adjuntos` de Firestore. Esa comprobación deja pendiente la validación del bucket real.
 - Responde desde otro navegador con una foto. Verifica que la respuesta está dentro de la subcolección del hilo.
 - Avanza a En progreso, soluciona con resumen y vuelve a abrir. Comprueba los tres eventos, los contadores y los filtros.
 - Recarga y revisa que siguen funcionando las descargas. Abre la URL del repositorio con los permisos que tendrá el profesor.

@@ -93,7 +93,7 @@ class AlmacenamientoTests(SimpleTestCase):
             archivos.eliminar(adjuntos)
             self.assertFalse(list(Path(carpeta).rglob("*.txt")))
 
-    @override_settings(MODO_DEMO=False)
+    @override_settings(MODO_DEMO=False, FIREBASE_STORAGE_BUCKET="demo.firebasestorage.app")
     @patch("tablon.archivos.bucket")
     def test_firebase_url_con_token_y_metadatos(self, bucket):
         contenedor = bucket.return_value
@@ -111,7 +111,7 @@ class AlmacenamientoTests(SimpleTestCase):
         self.assertEqual(objeto.upload_from_file.call_args.kwargs["content_type"], "text/plain")
         objeto.make_public.assert_not_called()
 
-    @override_settings(MODO_DEMO=False)
+    @override_settings(MODO_DEMO=False, FIREBASE_STORAGE_BUCKET="demo.firebasestorage.app")
     @patch("tablon.archivos.bucket")
     def test_deshace_una_subida_parcial(self, bucket):
         primero, segundo = Mock(), Mock()
