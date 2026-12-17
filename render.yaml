@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ciudad-viva-uf2406
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "0"
+      - key: MODO_DEMO
+        value: "0"
+      - key: FIREBASE_CREDENTIALS
+        value: /etc/secrets/servicio.json
+      - key: FIREBASE_STORAGE_BUCKET
+        sync: false

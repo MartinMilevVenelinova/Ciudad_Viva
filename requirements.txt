@@ -1,2 +1,4 @@
 -r requirements-demo.txt
 firebase-admin>=7,<8
+gunicorn>=23,<26
+whitenoise>=6.8,<7

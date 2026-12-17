@@ -57,3 +57,7 @@ python manage.py test
 ```
 
 La suite usa carpetas temporales para los flujos locales y dobles de prueba para las llamadas al SDK. Es independiente de la cuenta del alumno. Incluye las 16 extensiones, el límite de tamaño, fallos parciales, filtros, estados, respuestas simultáneas, protección CSRF, escape de HTML y descargas. La prueba contra un proyecto remoto y la publicación de sus reglas requieren credenciales reales.
+
+## Conexión y entrega
+
+Consulta [Firebase y Render](DESPLIEGUE.md) para conectar la nube y obtener los dos enlaces del examen. El repositorio de este proyecto es independiente de rescEU-Kit. El ZIP de fuentes no contiene credenciales ni el entorno virtual.
