@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf7">
   <title>{% block titulo %}Tablón ciudadano{% endblock %} · Ciudad Viva</title>
+  <link rel="icon" href="{% static 'img/gato.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'estilo.css' %}">
   <script defer src="{% static 'tablon.js' %}"></script>
 </head>
@@ -13,7 +14,7 @@
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header class="cabecera">
     <div class="ancho barra">
-      <a href="{% url 'inicio' %}">Ciudad Viva</a>
+      <a class="marca" href="{% url 'inicio' %}"><img src="{% static 'img/gato.svg' %}" width="48" height="44" alt=""><span>Ciudad <b>Viva</b></span></a>
       <nav aria-label="Navegación principal">
         <a href="{% url 'inicio' %}" {% if request.resolver_match.url_name == 'inicio' %}aria-current="page"{% endif %}>{% include "partes/icono.html" with i="tablero" %}Tablón</a>
         <a href="{% url 'guardados' %}" {% if solo_guardados %}aria-current="page"{% endif %}>{% include "partes/icono.html" with i="guardar" %}Guardados</a>

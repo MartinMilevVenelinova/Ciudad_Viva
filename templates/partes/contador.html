@@ -1,5 +1,6 @@
 {% load static %}
 <label class="contador {{ clave }}">
   <input type="radio" name="estado" value="{{ valor }}" {% if f.estado == valor or not valor and not f.estado %}checked{% endif %}>
+  <img src="{% static 'img/' %}{{ clave }}.svg" alt="" width="58" height="58">
   <span>{{ nombre }}</span><strong data-cifra="{{ clave }}">{{ numero }}</strong>
 </label>
