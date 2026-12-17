@@ -1,0 +1,29 @@
+# Configuración privada y cuentas de servicio
+.env
+.env.*
+!.env.example
+claves/
+# El único JSON que se publica es la configuración de las reglas.
+*.json
+!/firebase.json
+*.pem
+*.key
+.firebase/
+.firebaserc
+# Ficheros locales
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+*.sqlite3
+.coverage
+.pytest_cache/
+.demo/
+media/
+staticfiles/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
